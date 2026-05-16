@@ -1,0 +1,238 @@
+<div class="w-full">
+  <div class="flex flex-col gap-3 sm:gap-4 md:gap-6">
+    <div class="flex flex-col sm:flex-row sm:justify-between">
+      <div class="text-lg font-medium text-gray-900">Customer</div>
+      <div class="text-lg font-medium text-gray-900">Total: 360</div>
+    </div>
+
+    <div>
+      <p-panel>
+        <!-- Search & Filters Section -->
+        <div class="bg-white rounded-lg shadow-sm p-4 mb-6">
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <!-- Search -->
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">
+                Search
+              </label>
+              <input
+                type="text"
+                [formControl]="searchControl"
+                placeholder="Search by name or email..."
+                class="w-full px-3 py-2 border border-gray-300 rounded-md
+                 shadow-sm focus:outline-none focus:ring-blue-500
+                 focus:border-blue-500 text-sm"
+              />
+            </div>
+
+            <!-- Status Filter -->
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">
+                Status
+              </label>
+              <select
+                [ngModel]="statusFilter()"
+                (change)="onStatusFilterChange($event)"
+                class="w-full px-3 py-2 border border-gray-300 rounded-md
+                 shadow-sm focus:outline-none focus:ring-blue-500
+                 focus:border-blue-500 text-sm"
+              >
+                <option value="">All Status</option>
+                @for (option of statusOptions(); track option.value) {
+                  <option [value]="option.value">
+                    {{ option.label }}
+                  </option>
+                }
+              </select>
+            </div>
+
+            <!-- Category Filter -->
+<!--            <div>-->
+<!--              <label class="block text-sm font-medium text-gray-700 mb-2">-->
+<!--                Category-->
+<!--              </label>-->
+<!--              <select-->
+<!--                [ngModel]="categoryFilter()"-->
+<!--                (change)="onCategoryFilterChange($event)"-->
+<!--                class="w-full px-3 py-2 border border-gray-300 rounded-md-->
+<!--                 shadow-sm focus:outline-none focus:ring-blue-500-->
+<!--                 focus:border-blue-500 text-sm"-->
+<!--              >-->
+<!--                <option value="">All Categories</option>-->
+<!--                @for (option of categoryOptions(); track option.value) {-->
+<!--                  <option [value]="option.value">-->
+<!--                    {{ option.label }}-->
+<!--                  </option>-->
+<!--                }-->
+<!--              </select>-->
+<!--            </div>-->
+
+            <!-- Clear Button -->
+            <div class="flex items-end">
+              <button
+                (click)="clearFilters()"
+                class="w-full px-4 py-2 bg-gray-200 text-gray-800
+                 rounded-md hover:bg-gray-300 transition font-medium text-sm"
+              >
+                Clear Filters
+              </button>
+            </div>
+          </div>
+
+          <!-- Results Count -->
+          <div class="mt-4 text-sm text-gray-600">
+            Showing
+            <span class="font-semibold">{{ displayTotalRecords() }}</span>
+            result(s)
+          </div>
+        </div>
+
+        <!-- Table Section -->
+        <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+          @if (loading()) {
+            <div class="flex justify-center items-center h-64">
+              <p class="text-gray-500">Loading...</p>
+            </div>
+          } @else if (paginatedItems().length > 0) {
+            <div class="overflow-x-auto">
+              <table class="min-w-full divide-y divide-gray-200">
+                <thead class="bg-gray-100">
+                <tr>
+                  <th
+                    class="px-6 py-3 text-left text-xs font-medium
+                     text-gray-700 uppercase tracking-wider"
+                  >
+                    Name
+                  </th>
+                  <th
+                    class="px-6 py-3 text-left text-xs font-medium
+                     text-gray-700 uppercase tracking-wider"
+                  >
+                    Email
+                  </th>
+<!--                  <th-->
+<!--                    class="px-6 py-3 text-left text-xs font-medium-->
+<!--                     text-gray-700 uppercase tracking-wider"-->
+<!--                  >-->
+<!--                    Category-->
+<!--                  </th>-->
+                  <th
+                    class="px-6 py-3 text-left text-xs font-medium
+                     text-gray-700 uppercase tracking-wider"
+                  >
+                    Status
+                  </th>
+                  <th
+                    class="px-6 py-3 text-left text-xs font-medium
+                     text-gray-700 uppercase tracking-wider"
+                  >
+                    Created
+                  </th>
+                  <th
+                    class="px-6 py-3 text-left text-xs font-medium
+                     text-gray-700 uppercase tracking-wider"
+                  >
+                    Action
+                  </th>
+                </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200">
+                  @for (item of paginatedItems(); track item.id) {
+                    <tr
+                      class="hover:bg-gray-50 transition"
+                    >
+                      <td class="px-6 py-4 text-sm font-medium text-gray-900">
+                        {{ item.name }}
+                      </td>
+                      <td class="px-6 py-4 text-sm text-gray-600">
+                        {{ item.email }}
+                      </td>
+                      <td class="px-6 py-4 text-sm">
+              <span
+                [class]="'px-3 py-1 rounded-full text-xs font-medium ' + getStatusClass(item.status)"
+              >
+                {{ item.status }}
+              </span>
+                      </td>
+                      <td class="px-6 py-4 text-sm text-gray-600">
+                        {{ item.createdAt | date: 'short' }}
+                      </td>
+                      <td class="px-6 py-4 text-sm">
+                        <div class="flex gap-2">
+                          <button
+                            (click)="onEdit(item)"
+                            class="px-3 py-1 bg-blue-500 text-white rounded-md
+                         hover:bg-blue-600 transition text-xs font-medium"
+                          >
+                            Edit
+                          </button>
+                          <button
+                            (click)="onDelete(item)"
+                            class="px-3 py-1 bg-red-500 text-white rounded-md
+                         hover:bg-red-600 transition text-xs font-medium"
+                          >
+                            Delete
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Pagination -->
+            <p-paginator
+              [rows]="rows()"
+              [first]="first()"
+              [totalRecords]="filteredItems().length"
+              [rowsPerPageOptions]="[5, 10, 20, 50]"
+              (onPageChange)="onPageChange($event)"
+              [showCurrentPageReport]="true"
+              currentPageReportTemplate="Showing {first} to {last} of {totalRecords} items"
+              class="border-t border-gray-200"
+            ></p-paginator>
+<!--            <div class="bg-gray-50 px-6 py-4 border-t border-gray-200">-->
+<!--              <div class="flex items-center justify-between">-->
+<!--                <div class="text-sm text-gray-600">-->
+<!--                  Page-->
+<!--                  <span class="font-semibold">-->
+<!--            {{ first() / rows() + 1 }}-->
+<!--          </span>-->
+<!--                  of-->
+<!--                  <span class="font-semibold">-->
+<!--            {{ Math.ceil(displayTotalRecords() / rows()) }}-->
+<!--          </span>-->
+<!--                </div>-->
+<!--                <div class="flex gap-2">-->
+<!--                  <button-->
+<!--                    [disabled]="first() === 0"-->
+<!--                    (click)="onPageChange({ first: Math.max(0, first() - rows()), rows: rows() })"-->
+<!--                    class="px-3 py-2 border border-gray-300 rounded-md-->
+<!--                   text-sm font-medium text-gray-700 hover:bg-gray-50-->
+<!--                   disabled:opacity-50 disabled:cursor-not-allowed"-->
+<!--                  >-->
+<!--                    Previous-->
+<!--                  </button>-->
+<!--                  <button-->
+<!--                    [disabled]="first() + rows() >= displayTotalRecords()"-->
+<!--                    (click)="onPageChange({ first: first() + rows(), rows: rows() })"-->
+<!--                    class="px-3 py-2 border border-gray-300 rounded-md-->
+<!--                   text-sm font-medium text-gray-700 hover:bg-gray-50-->
+<!--                   disabled:opacity-50 disabled:cursor-not-allowed"-->
+<!--                  >-->
+<!--                    Next-->
+<!--                  </button>-->
+<!--                </div>-->
+<!--              </div>-->
+<!--            </div>-->
+          } @else {
+            <div class="flex justify-center items-center h-64">
+              <p class="text-gray-500">No results found</p>
+            </div>
+          }
+        </div>
+      </p-panel>
+    </div>
+  </div>
+</div>
