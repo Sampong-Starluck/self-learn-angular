@@ -4,6 +4,7 @@ interface CustomerBasicModel {
   givenName: string;
   email: string;
   dateOfBirth: number;
+  gender: string;
   phoneNumber: string;
   address: string;
 }

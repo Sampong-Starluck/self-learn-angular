@@ -3,6 +3,11 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
+    "baseUrl": "./",
+    "paths": {
+      "@@models/*": ["src/app/models/*"],
+      "@@services/*": ["src/app/services/*"],
+    },
     "outDir": "./out-tsc/app",
     "types": []
   },

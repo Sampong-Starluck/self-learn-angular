@@ -6,4 +6,5 @@ export interface TabsListModel {
   content: Type<any>;
   inputs: Record<string, unknown>;
   loaded?: boolean; // ✅ tracks if tab has been visited/loaded
+  key?: number; // ✅ add this
 }

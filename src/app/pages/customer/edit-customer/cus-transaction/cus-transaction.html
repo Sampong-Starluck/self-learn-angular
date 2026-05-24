@@ -1,0 +1,21 @@
+@if (isLoading()) {
+  <div class="flex justify-center p-8">
+    <p-progress-spinner strokeWidth="4" class="w-10 h-10" />
+  </div>
+} @else {
+  <p-dataView [value]="transactions()" [rows]="rowsPerPage" [paginator]="true">
+    <ng-template #list let-items>
+      <div class="flex flex-col gap-2">
+        @for (trx of items; track trx.id) {
+          <div class="flex items-center p-4 border border-surface rounded-lg hover:bg-emphasis">
+            <span class="flex-1 font-medium">{{ trx.trxId }}</span>
+            <span class="text-sm text-muted-color w-36 text-right">{{ trx.trxDate | date:'dd MMM yyyy' }}</span>
+            <div class="w-28 flex justify-end ml-4">
+              <p-tag [value]="trx.trxStatus" [severity]="getSeverity(trx.trxStatus)" />
+            </div>
+          </div>
+        }
+      </div>
+    </ng-template>
+  </p-dataView>
+}

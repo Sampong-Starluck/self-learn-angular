@@ -1,9 +1,10 @@
-import {Component, computed, effect, OnInit, signal} from '@angular/core';
+import {Component, computed, effect, inject, OnInit, signal} from '@angular/core';
 import {Panel} from 'primeng/panel';
 import {FormControl, FormsModule, ReactiveFormsModule} from '@angular/forms';
 import {debounceTime, distinctUntilChanged} from 'rxjs';
-import {DatePipe} from '@angular/common';
+import {CommonModule, DatePipe} from '@angular/common';
 import {Paginator} from 'primeng/paginator';
+import {Router} from '@angular/router';
 
 @Component({
   selector: 'app-customer',
@@ -12,12 +13,14 @@ import {Paginator} from 'primeng/paginator';
     ReactiveFormsModule,
     FormsModule,
     DatePipe,
-    Paginator
+    Paginator,
+    CommonModule
   ],
   templateUrl: './customer.html',
   styleUrl: './customer.css',
 })
 export class Customer implements OnInit {
+
   // Signals
   items = signal<CustomerListModel[]>([]);
   totalRecords = signal(0);
@@ -72,6 +75,9 @@ export class Customer implements OnInit {
   //   { label: 'Marketing', value: 'marketing' },
   // ]);
 
+  // Router
+  private router = inject(Router);
+  // private route = inject(ActivatedRoute);
   constructor() {
     // Watch search input with debounce
     effect(() => {
@@ -133,15 +139,8 @@ export class Customer implements OnInit {
   }
 
   onEdit(item: CustomerListModel) {
-    // this.messageService.add({
-    //   severity: 'info',
-    //   summary: 'Edit User',
-    //   detail: `Editing ${item.name}`,
-    //   life: 3000,
-    // });
-    // // Implement edit logic here
-    // console.log('Edit:', item);
-    console.log(item);
+    this.router.navigate([`/customer/edit-customer`, item.id])
+      .then(r => console.log("call"));
   }
 
   onDelete(item: CustomerListModel) {
