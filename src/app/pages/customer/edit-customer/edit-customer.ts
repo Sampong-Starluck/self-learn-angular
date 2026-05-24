@@ -108,8 +108,7 @@ export class EditCustomer implements OnInit, OnDestroy {
 
   private loadCustomerForm(id: number): void {
     this.isFormLoading.set(true);
-    this.customerService
-      .getCustomer(id)
+    this.customerService.getCustomer(id)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (customer) => {
